@@ -385,36 +385,14 @@ briefPinnedPills?.addEventListener("click", (event) => {
   if (btn) togglePinMaterial(btn.dataset.unpin);
 });
 
-// 8. Interactive Elevation Blueprint Peel & Solar Study
+// 8. Solar & Material Daylight Study
 const LIGHT_CAPTIONS = {
-  morning: "FIG. 00 · Glide horizontally to peel Elevation Drawing into Built Reality (Morning Cove)",
-  golden: "FIG. 00 · Glide horizontally to peel Elevation Drawing into Built Reality (Warm Evening Sconces)",
+  morning: "FIG. 00 · Completed Residence Suite (Morning Cove)",
+  golden: "FIG. 00 · Completed Residence Suite (Warm Evening Sconces)",
 };
 const materialFrame = document.querySelector("#material-photo-frame");
 const lightCaption = document.querySelector("#light-caption");
 const daylightBtns = [...document.querySelectorAll(".daylight-btn")];
-const peelPresetBtns = [...document.querySelectorAll(".peel-preset-btn")];
-
-function setPeelPercent(pct) {
-  const clamped = Math.max(0, Math.min(100, pct));
-  materialFrame?.style.setProperty("--peel", `${clamped.toFixed(1)}%`);
-  peelPresetBtns.forEach((btn) => {
-    btn.classList.toggle("is-active", Math.abs(Number(btn.dataset.peel) - clamped) < 6);
-  });
-}
-
-if (materialFrame) {
-  materialFrame.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse") return;
-    const rect = materialFrame.getBoundingClientRect();
-    const pct = ((event.clientX - rect.left) / rect.width) * 100;
-    setPeelPercent(pct);
-  });
-}
-
-peelPresetBtns.forEach((btn) => {
-  btn.addEventListener("click", () => setPeelPercent(Number(btn.dataset.peel)));
-});
 
 daylightBtns.forEach((btn) => {
   btn.addEventListener("click", () => {

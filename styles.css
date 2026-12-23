@@ -936,7 +936,6 @@ em {
 .material-study-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
 .material-study-header h3 { margin: 8px 0 0; font-family: var(--font-serif); font-size: clamp(32px, 4vw, 52px); font-weight: 500; line-height: 1; }
 .daylight-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.peel-preset-btn,
 .daylight-btn {
   padding: 8px 14px;
   border: 1px solid var(--line-light);
@@ -947,60 +946,17 @@ em {
   cursor: pointer;
   transition: background-color 200ms ease, color 200ms ease;
 }
-.peel-preset-btn:hover,
-.peel-preset-btn.is-active,
 .daylight-btn:hover,
 .daylight-btn.is-active { background: var(--ink); border-color: var(--ink); color: var(--parchment); }
-.toggle-sep { opacity: 0.35; margin: 0 2px; }
 
 .material-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 30px; align-items: stretch; }
-.material-photo-frame { position: relative; min-height: 490px; overflow: hidden; background: #c8c1b4; cursor: ew-resize; user-select: none; touch-action: pan-y; }
+.material-photo-frame { position: relative; min-height: 490px; overflow: hidden; background: #c8c1b4; }
 .material-photo-frame > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: filter 500ms ease; }
 .light-wash { position: absolute; inset: 0; pointer-events: none; transition: background 550ms ease; }
 .material-photo-frame[data-light="morning"] > img { filter: none; }
 .material-photo-frame[data-light="morning"] .light-wash { background: transparent; }
 .material-photo-frame[data-light="golden"] > img { filter: brightness(0.98) contrast(1.03) saturate(1.06); }
 .material-photo-frame[data-light="golden"] .light-wash { background: linear-gradient(110deg, rgba(218, 152, 74, 0.14), transparent 70%); }
-
-.blueprint-peel {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  clip-path: inset(0 calc(100% - var(--peel, 48%)) 0 0);
-  pointer-events: none;
-}
-.blueprint-peel svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.peel-divider {
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  bottom: 0;
-  left: var(--peel, 48%);
-  width: 1.5px;
-  background: #b07358;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-.peel-handle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border: 1px solid #b07358;
-  border-radius: 50%;
-  background: var(--parchment);
-  color: var(--ink);
-  font-size: 12px;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
-}
 
 .material-photo-caption {
   position: absolute;

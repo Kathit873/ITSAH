@@ -104,7 +104,7 @@
         <div class="site-menu-links">
           <a href="#work" data-preview="assets/hasti-residence.jpg">Selected spaces <span>01</span></a>
           <a href="#studio" data-preview="assets/hasti-retail-aisle.jpg">The studio <span>02</span></a>
-          <a href="#materials" data-preview="assets/hasti-residence.jpg">Blueprint &amp; material <span>03</span></a>
+          <a href="#materials" data-preview="assets/hasti-residence.jpg">Materials &amp; daylight <span>03</span></a>
           <a href="#services" data-preview="assets/hasti-retail-counter.jpg">Disciplines <span>04</span></a>
           <a href="#contact" data-preview="assets/hasti-retail-aisle.jpg">Book a consult <span>05</span></a>
         </div>
@@ -241,7 +241,7 @@
         </div>
       </section>
 
-      <!-- 01 — WARM PARCHMENT STUDIO & INTERACTIVE ELEVATION PEEL -->
+      <!-- 01 — WARM PARCHMENT STUDIO & MATERIAL PALETTE -->
       <section class="intro section-pad" id="studio">
         <div class="section-kicker">
           <span>01 — The Approach</span>
@@ -277,26 +277,22 @@
           </div>
         </div>
 
-        <!-- Interactive Elevation Blueprint Peel + Solar Angle Study -->
+        <!-- Material Palette + Solar Daylight Study -->
         <div class="material-study" id="materials">
           <div class="material-study-header">
             <div>
-              <span class="mono-label">INTERACTIVE BLUEPRINT PEEL &amp; SOLAR STUDY</span>
-              <h3>Glide across the elevation to reveal the built suite.</h3>
+              <span class="mono-label">SOLAR &amp; MATERIAL PALETTE</span>
+              <h3>Tactile finishes shaped by cove &amp; natural light.</h3>
             </div>
-            <div class="daylight-toggle" role="group" aria-label="Adjust blueprint reveal and solar angle">
-              <button type="button" class="peel-preset-btn" data-peel="100">Drawing</button>
-              <button type="button" class="peel-preset-btn is-active" data-peel="48">Split</button>
-              <button type="button" class="peel-preset-btn" data-peel="0">Built</button>
-              <span class="toggle-sep" aria-hidden="true">·</span>
+            <div class="daylight-toggle" role="group" aria-label="Switch lighting atmosphere">
               <button type="button" class="daylight-btn is-active" data-light="morning">Morning</button>
               <button type="button" class="daylight-btn" data-light="golden">Warm Cove</button>
             </div>
           </div>
 
           <div class="material-grid">
-            <div class="material-photo-frame peel-stage" data-light="morning" id="material-photo-frame" style="--peel: 48%;">
-              <!-- Underlying Real Built Residence Photo -->
+            <div class="material-photo-frame" data-light="morning" id="material-photo-frame">
+              <!-- Real Built Residence Photo -->
               <img
                 src="assets/hasti-residence.jpg"
                 alt="Completed bedroom interior by Hasti Parikh with fluted wall, oak headboard, brass sconces, and sheer curtain"
@@ -304,49 +300,8 @@
               />
               <div class="light-wash" aria-hidden="true"></div>
 
-              <!-- Overlying Matching Architectural Elevation Drawing SVG -->
-              <div class="blueprint-peel" id="blueprint-peel" aria-hidden="true">
-                <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
-                  <defs>
-                    <pattern id="flute-hatch" width="8" height="800" patternUnits="userSpaceOnUse">
-                      <line x1="0" y1="0" x2="0" y2="800" stroke="#171712" stroke-width="0.6" opacity="0.22" />
-                    </pattern>
-                  </defs>
-                  <rect width="600" height="800" fill="#ede5d2" />
-                  <!-- Ceiling cove plane & pin spots -->
-                  <polygon points="0,0 600,0 600,220 0,185" fill="#e5dcc6" stroke="#171712" stroke-width="1" />
-                  <circle cx="215" cy="112" r="3" fill="#171712" />
-                  <circle cx="385" cy="52" r="3" fill="#171712" />
-                  <!-- Fluted back wall -->
-                  <rect x="0" y="195" width="465" height="390" fill="url(#flute-hatch)" stroke="#171712" stroke-width="1" />
-                  <!-- Sheer curtain right bay -->
-                  <rect x="465" y="185" width="135" height="445" fill="#f3ede0" stroke="#171712" stroke-width="1" />
-                  <path d="M485 185V630M508 185V630M532 185V630M556 185V630M580 185V630" stroke="#171712" stroke-width="0.7" opacity="0.4" />
-                  <!-- Oak headboard elevation -->
-                  <rect x="70" y="385" width="355" height="225" fill="#dfd5be" stroke="#171712" stroke-width="1.4" />
-                  <rect x="85" y="405" width="325" height="54" fill="none" stroke="#171712" stroke-width="1" />
-                  <!-- Twin brass sconces & floating nightstand -->
-                  <circle cx="142" cy="490" r="11" fill="#e2bd6a" opacity="0.45" stroke="#171712" stroke-width="1.1" />
-                  <circle cx="382" cy="488" r="10" fill="#e2bd6a" opacity="0.45" stroke="#171712" stroke-width="1.1" />
-                  <rect x="98" y="535" width="84" height="72" fill="#ede5d2" stroke="#171712" stroke-width="1.3" />
-                  <line x1="98" y1="572" x2="182" y2="572" stroke="#171712" stroke-width="1" />
-                  <!-- Bed volume -->
-                  <polygon points="188,525 462,510 568,615 295,648" fill="#f5f0e4" stroke="#171712" stroke-width="1.3" />
-                  <line x1="188" y1="525" x2="188" y2="610" stroke="#171712" stroke-width="1.1" />
-                  <!-- Dimension datum lines -->
-                  <line x1="36" y1="195" x2="36" y2="610" stroke="#b07358" stroke-width="1" stroke-dasharray="4 4" />
-                  <text x="44" y="232" font-family="Space Mono, monospace" font-size="10" fill="#171712">EL. +3200 COVE</text>
-                  <text x="85" y="375" font-family="Space Mono, monospace" font-size="10" fill="#171712">OAK HEADBOARD · SCALE 1:25</text>
-                </svg>
-              </div>
-
-              <!-- Vertical Brass Datum Divider -->
-              <div class="peel-divider" id="peel-divider" aria-hidden="true">
-                <span class="peel-handle">↔</span>
-              </div>
-
               <span class="material-photo-caption" id="light-caption">
-                FIG. 00 · Drag or glide cursor to peel Elevation Drawing into Built Suite
+                FIG. 00 · Completed Residence Suite (Morning Cove)
               </span>
             </div>
 
