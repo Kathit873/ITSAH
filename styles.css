@@ -571,48 +571,6 @@ body.is-daylight .hero-viewport {
   will-change: transform, opacity;
 }
 
-/* Normal-Flow Built Works Showcase (replaces pinned fluted portal) */
-.built-showcase {
-  padding-top: 20px;
-  padding-bottom: 96px;
-  background: var(--obsidian);
-}
-.showcase-frame {
-  position: relative;
-  height: min(74vh, 660px);
-  min-height: 360px;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #222518;
-  border: 1px solid rgba(238, 230, 199, 0.14);
-  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.45);
-}
-.showcase-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 280ms ease;
-}
-.arch-portal-scrim {
-  position: absolute;
-  inset: 42% 0 0;
-  background: linear-gradient(transparent, rgba(16, 18, 10, 0.78));
-  pointer-events: none;
-}
-.arch-portal-overlay {
-  position: absolute;
-  right: clamp(18px, 3vw, 38px);
-  bottom: clamp(18px, 3vw, 34px);
-  left: clamp(18px, 3vw, 38px);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
-  color: #f4eed6;
-}
-
 .hero-stage-center {
   position: relative;
   z-index: 3;
@@ -796,37 +754,6 @@ body.is-daylight .hero-viewport {
   display: inline-block;
   font-style: normal;
   animation: gentle-bob 2.2s ease-in-out infinite;
-}
-
-.portal-meta-left .mono-label { color: rgba(244, 238, 214, 0.76); }
-.portal-meta-left h2 {
-  margin: 8px 0 0;
-  font-family: var(--font-serif);
-  font-size: clamp(26px, 3.6vw, 48px);
-  font-weight: 400;
-  line-height: 1.04;
-}
-.portal-plate-switch {
-  display: flex;
-  gap: 6px;
-  padding: 5px;
-  background: rgba(19, 22, 11, 0.62);
-  backdrop-filter: blur(10px);
-}
-.portal-btn {
-  padding: 8px 13px;
-  border: 0;
-  background: transparent;
-  color: #eee6c7;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  cursor: pointer;
-  transition: background-color 180ms ease, color 180ms ease;
-}
-.portal-btn.is-active,
-.portal-btn:hover {
-  background: #eee6c7;
-  color: #13160b;
 }
 
 /* ==========================================================================
@@ -1455,10 +1382,6 @@ em {
   .artifact-cushion { left: 4%; width: 96px; }
   .artifact-vase { left: 54%; width: 72px; }
   .artifact-lamp { right: 2%; width: 118px; }
-  .built-showcase { padding-top: 8px; padding-bottom: 64px; }
-  .showcase-frame { height: 68vh; min-height: 360px; }
-  .portal-plate-switch { width: 100%; justify-content: space-between; }
-  .portal-btn { flex: 1 1 0; padding: 8px 6px; font-size: 10px; text-align: center; }
   .intro, .services, .contact { padding-top: 84px; padding-bottom: 84px; }
   .intro-metrics, .studio-facts, .brief-row, .dossier-specs, .project-grid { grid-template-columns: 1fr; }
   .work-title-row { flex-direction: column; align-items: flex-start; }

@@ -179,7 +179,7 @@ if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
         { clipPath: "inset(0% 0% 42% 0%)", duration: 0.55, ease: "none" },
         0,
       )
-      // Phase 2 (0.55 -> 1.0): Smoothly clear upward into Built Showcase below
+      // Phase 2 (0.55 -> 1.0): Smoothly clear upward into 01 — The Approach below
       .to("#hero-word-right", { clipPath: "inset(0% 0% 100% 0%)", duration: 0.35, ease: "power1.in" }, 0.55)
       .to("#hero-word-left", { opacity: 0, x: -45, scale: 0.9, duration: 0.35, ease: "power2.in" }, 0.58)
       .to("#artifact-chair", { opacity: 0, x: -140, yPercent: -92, scale: 1.15, duration: 0.38, ease: "power2.in" }, 0.58)
@@ -282,52 +282,8 @@ if (heroSection && heroStage && !prefersReducedMotion) {
   });
 }
 
-// 6. Built Showcase Switcher (3 Full-Resolution Built Views)
-const PORTAL_PLATES = {
-  residence: {
-    src: "assets/hasti-residence.jpg",
-    alt: "Completed private bedroom suite by Hasti Parikh featuring fluted cove-lit wall and oak headboard",
-    kicker: "BUILT STUDY 01 · PRIVATE SUITE",
-    caption: "Fluted plaster, warm oak, and cove-lit quiet.",
-  },
-  aisle: {
-    src: "assets/hasti-retail-aisle.jpg",
-    alt: "Symmetrical perspective down the heritage spice retail store with sage arched shelving and linear track lighting",
-    kicker: "BUILT STUDY 02 · HERITAGE SPICE ATELIER",
-    caption: "Sage-olive arched shelving bays & linear track lighting.",
-  },
-  counter: {
-    src: "assets/hasti-retail-counter.jpg",
-    alt: "Custom CNC-embossed cream counter facade reading Har Rasoi ki Pehli Pasand Since 1976",
-    kicker: "BUILT STUDY 03 · CARVED BAS-RELIEF",
-    caption: "Sculpted culinary relief across a curved oak-and-cream counter.",
-  },
-};
-
-const portalImg = document.querySelector("#portal-img");
-const portalKicker = document.querySelector("#portal-kicker");
-const portalCaption = document.querySelector("#portal-caption");
-const portalBtns = [...document.querySelectorAll(".portal-btn")];
-
 document.querySelectorAll(".project-video").forEach((vid) => {
   vid.playbackRate = 0.75;
-});
-
-portalBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const data = PORTAL_PLATES[btn.dataset.portal];
-    if (!data || !portalImg) return;
-    portalBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-
-    portalImg.style.opacity = "0.25";
-    window.setTimeout(() => {
-      portalImg.src = data.src;
-      portalImg.alt = data.alt;
-      portalImg.style.opacity = "1";
-    }, 150);
-    if (portalKicker) portalKicker.textContent = data.kicker;
-    if (portalCaption) portalCaption.textContent = data.caption;
-  });
 });
 
 // 7. Moodboard Pinning System (Hero Artifacts + Materials + Dossiers -> Brief Composer)
