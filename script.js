@@ -142,49 +142,43 @@ if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
       scrollTrigger: {
         trigger: "#hero",
         start: "top top",
-        end: "+=1150",
-        scrub: 0.9,
+        end: "+=680",
+        scrub: 0.85,
         pin: "#hero-viewport",
         anticipatePin: 1,
       },
     });
 
-    // Phase 1 (0.0 -> 0.55): Mid-scroll Casa Momo depth composition
+    // Casa Momo depth composition (stays composed and unpins straight into #studio with zero blank gap)
     heroTl
-      .to("#hero-eyebrow", { opacity: 0, y: -16, duration: 0.2, ease: "power1.out" }, 0)
-      .to("#hero-arch-sketch", { scale: 0.62, opacity: 0.05, duration: 0.55, ease: "power2.out" }, 0)
+      .to("#hero-eyebrow", { opacity: 0, y: -14, duration: 0.3, ease: "power1.out" }, 0)
+      .to("#hero-arch-sketch", { scale: 0.72, opacity: 0.08, duration: 1, ease: "power2.out" }, 0)
       .to(
         "#artifact-chair",
-        { opacity: 1, scale: 1.0, x: 0, yPercent: -68, duration: 0.5, ease: "power2.out" },
+        { opacity: 1, scale: 1.0, x: 0, yPercent: -68, duration: 0.9, ease: "power2.out" },
         0,
       )
       .to(
         "#artifact-cushion",
-        { scale: 0.62, x: 26, yPercent: 12, rotation: -3, duration: 0.55, ease: "power1.inOut" },
+        { scale: 0.68, x: 24, yPercent: 12, rotation: -3, duration: 1, ease: "power1.inOut" },
         0,
       )
       .to(
         "#artifact-vase",
-        { scale: 0.64, x: -24, yPercent: -72, duration: 0.55, ease: "power1.inOut" },
+        { scale: 0.68, x: -22, yPercent: -72, duration: 1, ease: "power1.inOut" },
         0,
       )
       .to(
         "#artifact-lamp",
-        { scale: 0.72, x: -64, yPercent: -6, duration: 0.55, ease: "power1.inOut" },
+        { scale: 0.76, x: -58, yPercent: -6, duration: 1, ease: "power1.inOut" },
         0,
       )
-      .to("#hero-word-left", { scale: 0.96, x: 10, duration: 0.55, ease: "power1.inOut" }, 0)
+      .to("#hero-word-left", { scale: 0.96, x: 10, duration: 1, ease: "power1.inOut" }, 0)
       .to(
         "#hero-word-right",
-        { clipPath: "inset(0% 0% 42% 0%)", duration: 0.55, ease: "none" },
+        { clipPath: "inset(0% 0% 42% 0%)", duration: 1, ease: "none" },
         0,
-      )
-      // Phase 2 (0.55 -> 1.0): Smoothly clear upward into 01 — The Approach below
-      .to("#hero-word-right", { clipPath: "inset(0% 0% 100% 0%)", duration: 0.35, ease: "power1.in" }, 0.55)
-      .to("#hero-word-left", { opacity: 0, x: -45, scale: 0.9, duration: 0.35, ease: "power2.in" }, 0.58)
-      .to("#artifact-chair", { opacity: 0, x: -140, yPercent: -92, scale: 1.15, duration: 0.38, ease: "power2.in" }, 0.58)
-      .to(["#artifact-cushion", "#artifact-vase", "#artifact-lamp"], { scale: 0.32, opacity: 0, duration: 0.38, ease: "power2.in" }, 0.56)
-      .to("#hero-bottom-bar", { opacity: 0, y: 10, duration: 0.25, ease: "power1.in" }, 0.65);
+      );
   });
 
   // Smooth opposing horizontal glide for Manifesto (desktop only so mobile scroll stays rock solid)
