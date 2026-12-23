@@ -146,49 +146,11 @@
             <line x1="18" y1="500" x2="402" y2="500" />
           </svg>
 
-          <!-- Expanding Louvered Arch Portal revealing Hasti's built work -->
-          <div class="hero-portal-reveal" id="hero-portal-reveal">
-            <img
-              id="portal-img"
-              src="assets/hasti-residence.jpg"
-              alt="Completed private bedroom suite by Hasti Parikh featuring fluted cove-lit wall and oak headboard"
-            />
-            <video
-              id="portal-video"
-              src="assets/hasti-retail.mp4"
-              poster="assets/hasti-retail-aisle.jpg"
-              muted
-              loop
-              playsinline
-              autoplay
-              hidden
-            ></video>
-
-            <!-- Translucent vertical architectural louvers that part on scroll -->
-            <div class="portal-flutes" id="portal-flutes" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-
-            <div class="arch-portal-scrim" aria-hidden="true"></div>
-            <div class="arch-portal-overlay" id="portal-overlay">
-              <div class="portal-meta-left">
-                <span class="mono-label" id="portal-kicker">BUILT STUDY 01 · PRIVATE SUITE</span>
-                <h2 id="portal-caption">Fluted plaster, warm oak, and cove-lit quiet.</h2>
-              </div>
-              <div class="portal-plate-switch" role="group" aria-label="Switch built project preview">
-                <button type="button" class="portal-btn is-active" data-portal="residence">Residence Suite</button>
-                <button type="button" class="portal-btn" data-portal="aisle">Retail Aisle</button>
-                <button type="button" class="portal-btn" data-portal="counter">Carved Counter</button>
-              </div>
-            </div>
-          </div>
-
           <!-- Layered 3D Artifact & Headline Stage -->
           <div class="hero-stage-center" id="hero-stage-center">
             <p class="hero-eyebrow" id="hero-eyebrow">HASTI PARIKH · ARCHITECTURE, INTERIORS &amp; RETAIL</p>
 
-            <!-- Armchair enters mid-scroll from top-left behind left words -->
+            <!-- Armchair enters mid-scroll from top-left behind left words on desktop -->
             <button
               type="button"
               class="hero-artifact artifact-chair"
@@ -246,12 +208,35 @@
           </div>
 
           <div class="hero-bottom-bar" id="hero-bottom-bar">
-            <span class="mono-label">23°01′N 72°34′E · BUILT WORKS BY HASTI PARIKH</span>
-            <a class="hero-scroll-cue" href="#studio">
-              <span>Scroll to part the flutes</span>
+            <span class="mono-label">23°01′N 72°34′E · Built works by Hasti Parikh</span>
+            <a class="hero-scroll-cue" href="#showcase">
+              <span>Scroll to explore</span>
               <i aria-hidden="true">↓</i>
             </a>
-            <span class="mono-label" id="hero-pinned-count">00 PINNED TO MOODBOARD</span>
+            <span class="mono-label" id="hero-pinned-count">00 pinned to moodboard</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLEAN BUILT WORKS SHOWCASE (No scroll-trap or fluted bars) -->
+      <section class="built-showcase section-pad" id="showcase" aria-label="Featured built projects">
+        <div class="showcase-frame">
+          <img
+            id="portal-img"
+            src="assets/hasti-residence.jpg"
+            alt="Completed private bedroom suite by Hasti Parikh featuring fluted cove-lit wall and oak headboard"
+          />
+          <div class="arch-portal-scrim" aria-hidden="true"></div>
+          <div class="arch-portal-overlay" id="portal-overlay">
+            <div class="portal-meta-left">
+              <span class="mono-label" id="portal-kicker">BUILT STUDY 01 · PRIVATE SUITE</span>
+              <h2 id="portal-caption">Fluted plaster, warm oak, and cove-lit quiet.</h2>
+            </div>
+            <div class="portal-plate-switch" role="group" aria-label="Switch built project preview">
+              <button type="button" class="portal-btn is-active" data-portal="residence">Residence Suite</button>
+              <button type="button" class="portal-btn" data-portal="aisle">Retail Aisle</button>
+              <button type="button" class="portal-btn" data-portal="counter">Carved Counter</button>
+            </div>
           </div>
         </div>
       </section>

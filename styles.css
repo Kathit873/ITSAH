@@ -349,10 +349,13 @@ button, input, textarea { font: inherit; }
 }
 /* Staggered 3D Spin-Link Characters */
 .spin-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
   perspective: 400px;
 }
-.spin-link__word { display: inline-flex; }
+.spin-link__word { display: inline-flex; white-space: nowrap; }
 .spin-link__ch {
   display: inline-block;
   transform-style: preserve-3d;
@@ -400,12 +403,14 @@ body.is-daylight .atmo-dot { background: #d4893b; }
 .header-cta {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 8px;
   padding: 10px 18px;
   background: var(--cream);
   color: var(--obsidian);
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   transition: transform 200ms ease, background-color 200ms ease;
 }
 .header-cta:hover { transform: translateY(-1px); }
@@ -418,6 +423,7 @@ body.is-daylight .atmo-dot { background: #d4893b; }
 .menu-toggle {
   display: none;
   align-items: center;
+  flex-shrink: 0;
   gap: 10px;
   padding: 9px 12px;
   border: 1px solid var(--line-dark);
@@ -428,6 +434,7 @@ body.is-daylight .atmo-dot { background: #d4893b; }
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
 }
 .menu-icon { display: grid; width: 18px; gap: 4px; }
@@ -564,57 +571,33 @@ body.is-daylight .hero-viewport {
   will-change: transform, opacity;
 }
 
-/* Expanding Arch Courtyard Reveal inside the Pinned Hero */
-.hero-portal-reveal {
-  position: absolute;
-  z-index: 6;
-  top: 50%;
-  left: 50%;
-  width: 92vw;
-  max-width: 1460px;
-  height: 82vh;
-  transform: translate(-50%, -50%) scale(0.14);
-  border-radius: 520px 520px 14px 14px;
+/* Normal-Flow Built Works Showcase (replaces pinned fluted portal) */
+.built-showcase {
+  padding-top: 20px;
+  padding-bottom: 96px;
+  background: var(--obsidian);
+}
+.showcase-frame {
+  position: relative;
+  height: min(74vh, 660px);
+  min-height: 360px;
+  border-radius: 16px;
   overflow: hidden;
   background: #222518;
-  opacity: 0;
-  pointer-events: none;
-  box-shadow: 0 38px 100px rgba(0, 0, 0, 0.55);
-  will-change: transform, opacity, border-radius;
+  border: 1px solid rgba(238, 230, 199, 0.14);
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.45);
 }
-.hero-portal-reveal.is-interactive { pointer-events: auto; }
-.hero-portal-reveal img,
-.hero-portal-reveal video {
+.showcase-frame img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 320ms ease;
-}
-.hero-portal-reveal video[hidden],
-.hero-portal-reveal img[hidden] { display: none; }
-
-/* Architectural Fluted Louvers inside Expanding Portal */
-.portal-flutes {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  pointer-events: none;
-}
-.portal-flutes span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, rgba(19, 22, 11, 0.92), rgba(32, 36, 20, 0.78) 45%, rgba(238, 230, 199, 0.08) 100%);
-  border-right: 1px solid rgba(238, 230, 199, 0.14);
-  transform-origin: left center;
-  will-change: transform, opacity;
+  transition: opacity 280ms ease;
 }
 .arch-portal-scrim {
   position: absolute;
   inset: 42% 0 0;
-  background: linear-gradient(transparent, rgba(16, 18, 10, 0.72));
+  background: linear-gradient(transparent, rgba(16, 18, 10, 0.78));
   pointer-events: none;
 }
 .arch-portal-overlay {
@@ -628,7 +611,6 @@ body.is-daylight .hero-viewport {
   justify-content: space-between;
   gap: 18px;
   color: #f4eed6;
-  opacity: 0;
 }
 
 .hero-stage-center {
@@ -791,12 +773,21 @@ body.is-daylight .hero-viewport {
   padding-top: 16px;
   border-top: 1px solid var(--line-dark);
 }
+.hero-bottom-bar .mono-label {
+  font-family: var(--font-serif);
+  font-size: clamp(14px, 1.15vw, 17px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
 .hero-scroll-cue {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
-  font-weight: 500;
+  font-family: var(--font-serif);
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 400;
+  letter-spacing: 0.015em;
   opacity: 0.88;
   transition: opacity 180ms ease;
 }
@@ -963,7 +954,7 @@ em {
 .toggle-sep { opacity: 0.35; margin: 0 2px; }
 
 .material-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 30px; align-items: stretch; }
-.material-photo-frame { position: relative; min-height: 490px; overflow: hidden; background: #c8c1b4; cursor: ew-resize; user-select: none; }
+.material-photo-frame { position: relative; min-height: 490px; overflow: hidden; background: #c8c1b4; cursor: ew-resize; user-select: none; touch-action: pan-y; }
 .material-photo-frame > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: filter 500ms ease; }
 .light-wash { position: absolute; inset: 0; pointer-events: none; transition: background 550ms ease; }
 .material-photo-frame[data-light="morning"] > img { filter: none; }
@@ -1490,15 +1481,28 @@ em {
   .index-row > span:nth-child(3), .index-row > span:nth-child(4) { display: none; }
 }
 
+@media (max-width: 900px) {
+  .hero-viewport { height: auto; min-height: 100svh; padding-top: 96px; }
+  .artifact-chair { display: none; }
+}
+
 @media (max-width: 700px) {
+  .site-header { padding: 14px 16px; }
+  .wordmark { font-size: 20px; }
+  .header-controls { gap: 6px; }
+  .header-cta { padding: 8px 11px; font-size: 11px; gap: 5px; }
+  .menu-toggle { padding: 8px 10px; font-size: 10px; gap: 7px; }
   .atmosphere-toggle { display: none; }
-  .hero-viewport { padding-top: 86px; }
-  .hero-headline { font-size: clamp(32px, 8.8vw, 52px); white-space: normal; }
-  .artifact-chair { left: 2%; width: 150px; }
-  .artifact-cushion { left: 22%; width: 92px; }
-  .artifact-vase { left: 54%; width: 68px; }
-  .artifact-lamp { right: 2%; width: 115px; }
-  .hero-portal-reveal { width: 94vw; height: 74vh; }
+  .hero-viewport { min-height: 92svh; padding: 88px 16px 24px; }
+  .hero-stage-center { padding: 72px 0; }
+  .hero-headline { font-size: clamp(32px, 8.6vw, 50px); white-space: normal; }
+  .artifact-cushion { left: 4%; width: 96px; }
+  .artifact-vase { left: 54%; width: 72px; }
+  .artifact-lamp { right: 2%; width: 118px; }
+  .built-showcase { padding-top: 8px; padding-bottom: 64px; }
+  .showcase-frame { height: 68vh; min-height: 360px; }
+  .portal-plate-switch { width: 100%; justify-content: space-between; }
+  .portal-btn { flex: 1 1 0; padding: 8px 6px; font-size: 10px; text-align: center; }
   .intro, .services, .contact { padding-top: 84px; padding-bottom: 84px; }
   .intro-metrics, .studio-facts, .brief-row, .dossier-specs, .project-grid { grid-template-columns: 1fr; }
   .work-title-row { flex-direction: column; align-items: flex-start; }

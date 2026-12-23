@@ -124,149 +124,92 @@ window.addEventListener(
 );
 updateScrollAnimations();
 
-// 2B. Casa Momo Exact GSAP + ScrollTrigger Pinned 3D Scroll Choreography
+// 2B. Casa Momo GSAP + ScrollTrigger Pinned 3D Scroll Choreography (Desktop Only — zero mobile pin/swipe trap)
 if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
   window.gsap.registerPlugin(window.ScrollTrigger);
 
-  const portalReveal = document.querySelector("#hero-portal-reveal");
-  const portalOverlay = document.querySelector("#portal-overlay");
+  const mm = window.gsap.matchMedia();
 
-  // Initial states matching Screenshot 1 (centered composition)
-  window.gsap.set("#artifact-chair", { opacity: 0, scale: 1.55, x: -130, yPercent: -78 });
-  window.gsap.set("#artifact-cushion", { scale: 1, x: 0, yPercent: 12, rotation: -8 });
-  window.gsap.set("#artifact-vase", { scale: 1, x: 0, yPercent: -82 });
-  window.gsap.set("#artifact-lamp", { scale: 1.12, x: 0, yPercent: -10 });
-  window.gsap.set("#hero-word-right", { clipPath: "inset(0% 0% 0% 0%)" });
-  window.gsap.set("#hero-portal-reveal", { scale: 0.14, opacity: 0, borderRadius: "520px 520px 14px 14px" });
-  window.gsap.set("#portal-overlay", { opacity: 0 });
+  mm.add("(min-width: 901px)", () => {
+    // Initial states matching Screenshot 1 (centered composition)
+    window.gsap.set("#artifact-chair", { opacity: 0, scale: 1.55, x: -130, yPercent: -78 });
+    window.gsap.set("#artifact-cushion", { scale: 1, x: 0, yPercent: 12, rotation: -8 });
+    window.gsap.set("#artifact-vase", { scale: 1, x: 0, yPercent: -82 });
+    window.gsap.set("#artifact-lamp", { scale: 1.12, x: 0, yPercent: -10 });
+    window.gsap.set("#hero-word-right", { clipPath: "inset(0% 0% 0% 0%)" });
 
-  const heroTl = window.gsap.timeline({
-    scrollTrigger: {
-      trigger: "#hero",
-      start: "top top",
-      end: "+=2350",
-      scrub: 1.05,
-      pin: "#hero-viewport",
-      anticipatePin: 1,
-      onUpdate: (self) => {
-        if (portalReveal) {
-          portalReveal.classList.toggle("is-interactive", self.progress > 0.72);
-        }
+    const heroTl = window.gsap.timeline({
+      scrollTrigger: {
+        trigger: "#hero",
+        start: "top top",
+        end: "+=1150",
+        scrub: 0.9,
+        pin: "#hero-viewport",
+        anticipatePin: 1,
       },
-    },
+    });
+
+    // Phase 1 (0.0 -> 0.55): Mid-scroll Casa Momo depth composition
+    heroTl
+      .to("#hero-eyebrow", { opacity: 0, y: -16, duration: 0.2, ease: "power1.out" }, 0)
+      .to("#hero-arch-sketch", { scale: 0.62, opacity: 0.05, duration: 0.55, ease: "power2.out" }, 0)
+      .to(
+        "#artifact-chair",
+        { opacity: 1, scale: 1.0, x: 0, yPercent: -68, duration: 0.5, ease: "power2.out" },
+        0,
+      )
+      .to(
+        "#artifact-cushion",
+        { scale: 0.62, x: 26, yPercent: 12, rotation: -3, duration: 0.55, ease: "power1.inOut" },
+        0,
+      )
+      .to(
+        "#artifact-vase",
+        { scale: 0.64, x: -24, yPercent: -72, duration: 0.55, ease: "power1.inOut" },
+        0,
+      )
+      .to(
+        "#artifact-lamp",
+        { scale: 0.72, x: -64, yPercent: -6, duration: 0.55, ease: "power1.inOut" },
+        0,
+      )
+      .to("#hero-word-left", { scale: 0.96, x: 10, duration: 0.55, ease: "power1.inOut" }, 0)
+      .to(
+        "#hero-word-right",
+        { clipPath: "inset(0% 0% 42% 0%)", duration: 0.55, ease: "none" },
+        0,
+      )
+      // Phase 2 (0.55 -> 1.0): Smoothly clear upward into Built Showcase below
+      .to("#hero-word-right", { clipPath: "inset(0% 0% 100% 0%)", duration: 0.35, ease: "power1.in" }, 0.55)
+      .to("#hero-word-left", { opacity: 0, x: -45, scale: 0.9, duration: 0.35, ease: "power2.in" }, 0.58)
+      .to("#artifact-chair", { opacity: 0, x: -140, yPercent: -92, scale: 1.15, duration: 0.38, ease: "power2.in" }, 0.58)
+      .to(["#artifact-cushion", "#artifact-vase", "#artifact-lamp"], { scale: 0.32, opacity: 0, duration: 0.38, ease: "power2.in" }, 0.56)
+      .to("#hero-bottom-bar", { opacity: 0, y: 10, duration: 0.25, ease: "power1.in" }, 0.65);
   });
 
-  // Phase 1 (0.0 -> 0.45): Exact mid-scroll composition from Screenshot 2
-  heroTl
-    .to("#hero-eyebrow", { opacity: 0, y: -16, duration: 0.18, ease: "power1.out" }, 0)
-    .to("#hero-arch-sketch", { scale: 0.58, opacity: 0.04, duration: 0.45, ease: "power2.out" }, 0)
-    .to(
-      "#artifact-chair",
-      { opacity: 1, scale: 1.0, x: 0, yPercent: -68, duration: 0.42, ease: "power2.out" },
-      0,
-    )
-    .to(
-      "#artifact-cushion",
-      { scale: 0.62, x: 26, yPercent: 12, rotation: -3, duration: 0.45, ease: "power1.inOut" },
-      0,
-    )
-    .to(
-      "#artifact-vase",
-      { scale: 0.64, x: -24, yPercent: -72, duration: 0.45, ease: "power1.inOut" },
-      0,
-    )
-    .to(
-      "#artifact-lamp",
-      { scale: 0.72, x: -64, yPercent: -6, duration: 0.45, ease: "power1.inOut" },
-      0,
-    )
-    .to("#hero-word-left", { scale: 0.96, x: 10, duration: 0.45, ease: "power1.inOut" }, 0)
-    .to(
-      "#hero-word-right",
-      { clipPath: "inset(0% 0% 42% 0%)", duration: 0.45, ease: "none" },
-      0,
-    )
-
-    // Phase 2 (0.45 -> 0.76): Cluster recedes into 3D vanishing point + complete bottom-up slice
-    .to(
-      "#hero-word-right",
-      { clipPath: "inset(0% 0% 100% 0%)", duration: 0.25, ease: "power1.in" },
-      0.45,
-    )
-    .to(
-      "#hero-word-left",
-      { opacity: 0, x: -45, scale: 0.88, duration: 0.28, ease: "power2.in" },
-      0.48,
-    )
-    .to(
-      "#artifact-chair",
-      { opacity: 0, x: -165, yPercent: -98, scale: 1.18, duration: 0.3, ease: "power2.in" },
-      0.48,
-    )
-    .to(
-      ["#artifact-cushion", "#artifact-vase", "#artifact-lamp"],
-      { scale: 0.28, opacity: 0, duration: 0.3, ease: "power2.in" },
-      0.46,
-    )
-    .to("#hero-bottom-bar", { opacity: 0, y: 12, duration: 0.2, ease: "power1.in" }, 0.55)
-
-    // Phase 3 (0.62 -> 1.0): Courtyard Arch Portal expands & fluted louvers part open
-    .to(
-      "#hero-portal-reveal",
-      {
-        scale: 1,
-        opacity: 1,
-        borderRadius: "14px 14px 14px 14px",
-        duration: 0.38,
-        ease: "power2.out",
-      },
-      0.62,
-    )
-    .to(
-      "#portal-flutes span",
-      {
-        scaleX: 0,
-        opacity: 0,
-        stagger: { amount: 0.22, from: "center" },
-        duration: 0.28,
-        ease: "power2.inOut",
-      },
-      0.68,
-    )
-    .to(portalOverlay, { opacity: 1, y: 0, duration: 0.18, ease: "power1.out" }, 0.82);
-
-  // Smooth opposing horizontal glide for Manifesto
+  // Smooth opposing horizontal glide for Manifesto (desktop only so mobile scroll stays rock solid)
   if (manifestoSection && manifestoLeft && manifestoRight) {
-    window.gsap.fromTo(
-      manifestoLeft,
-      { x: -55 },
-      {
-        x: 55,
-        ease: "none",
-        scrollTrigger: { trigger: "#manifesto", start: "top bottom", end: "bottom top", scrub: 1 },
-      },
-    );
-    window.gsap.fromTo(
-      manifestoRight,
-      { x: 55 },
-      {
-        x: -55,
-        ease: "none",
-        scrollTrigger: { trigger: "#manifesto", start: "top bottom", end: "bottom top", scrub: 1 },
-      },
-    );
+    mm.add("(min-width: 701px)", () => {
+      window.gsap.fromTo(
+        manifestoLeft,
+        { x: -55 },
+        {
+          x: 55,
+          ease: "none",
+          scrollTrigger: { trigger: "#manifesto", start: "top bottom", end: "bottom top", scrub: 1 },
+        },
+      );
+      window.gsap.fromTo(
+        manifestoRight,
+        { x: 55 },
+        {
+          x: -55,
+          ease: "none",
+          scrollTrigger: { trigger: "#manifesto", start: "top bottom", end: "bottom top", scrub: 1 },
+        },
+      );
+    });
   }
-} else if (prefersReducedMotion) {
-  // Show portal right away if reduced motion is enabled
-  const portalReveal = document.querySelector("#hero-portal-reveal");
-  const portalOverlay = document.querySelector("#portal-overlay");
-  if (portalReveal) {
-    portalReveal.style.opacity = "1";
-    portalReveal.style.transform = "translate(-50%, -50%) scale(1)";
-    portalReveal.style.borderRadius = "14px";
-    portalReveal.classList.add("is-interactive");
-  }
-  if (portalOverlay) portalOverlay.style.opacity = "1";
 }
 
 // 3. Atmosphere Toggle (Dusk Olive-Obsidian vs Morning Light)
@@ -339,24 +282,21 @@ if (heroSection && heroStage && !prefersReducedMotion) {
   });
 }
 
-// 6. Louvered Portal Switcher (3 Full-Resolution Built Views)
+// 6. Built Showcase Switcher (3 Full-Resolution Built Views)
 const PORTAL_PLATES = {
   residence: {
-    type: "image",
     src: "assets/hasti-residence.jpg",
     alt: "Completed private bedroom suite by Hasti Parikh featuring fluted cove-lit wall and oak headboard",
     kicker: "BUILT STUDY 01 · PRIVATE SUITE",
     caption: "Fluted plaster, warm oak, and cove-lit quiet.",
   },
   aisle: {
-    type: "image",
     src: "assets/hasti-retail-aisle.jpg",
     alt: "Symmetrical perspective down the heritage spice retail store with sage arched shelving and linear track lighting",
     kicker: "BUILT STUDY 02 · HERITAGE SPICE ATELIER",
     caption: "Sage-olive arched shelving bays & linear track lighting.",
   },
   counter: {
-    type: "image",
     src: "assets/hasti-retail-counter.jpg",
     alt: "Custom CNC-embossed cream counter facade reading Har Rasoi ki Pehli Pasand Since 1976",
     kicker: "BUILT STUDY 03 · CARVED BAS-RELIEF",
@@ -365,12 +305,10 @@ const PORTAL_PLATES = {
 };
 
 const portalImg = document.querySelector("#portal-img");
-const portalVideo = document.querySelector("#portal-video");
 const portalKicker = document.querySelector("#portal-kicker");
 const portalCaption = document.querySelector("#portal-caption");
 const portalBtns = [...document.querySelectorAll(".portal-btn")];
 
-if (portalVideo) portalVideo.playbackRate = 0.78;
 document.querySelectorAll(".project-video").forEach((vid) => {
   vid.playbackRate = 0.75;
 });
@@ -381,24 +319,12 @@ portalBtns.forEach((btn) => {
     if (!data || !portalImg) return;
     portalBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
 
-    if (data.type === "video" && portalVideo) {
-      portalImg.hidden = true;
-      portalVideo.hidden = false;
-      portalVideo.playbackRate = 0.78;
-      portalVideo.play().catch(() => {});
-    } else {
-      if (portalVideo) {
-        portalVideo.pause();
-        portalVideo.hidden = true;
-      }
-      portalImg.hidden = false;
-      portalImg.style.opacity = "0.25";
-      window.setTimeout(() => {
-        portalImg.src = data.src;
-        portalImg.alt = data.alt;
-        portalImg.style.opacity = "1";
-      }, 150);
-    }
+    portalImg.style.opacity = "0.25";
+    window.setTimeout(() => {
+      portalImg.src = data.src;
+      portalImg.alt = data.alt;
+      portalImg.style.opacity = "1";
+    }, 150);
     if (portalKicker) portalKicker.textContent = data.kicker;
     if (portalCaption) portalCaption.textContent = data.caption;
   });
@@ -413,7 +339,7 @@ const briefPinnedPills = document.querySelector("#brief-pinned-pills");
 function syncMoodboardUI() {
   const count = pinnedMaterials.size;
   if (heroPinnedCount) {
-    heroPinnedCount.textContent = `${String(count).padStart(2, "0")} PINNED TO MOODBOARD`;
+    heroPinnedCount.textContent = `${String(count).padStart(2, "0")} pinned to moodboard`;
   }
   const whatsappBtn = document.querySelector("#whatsapp-btn");
   if (whatsappBtn) {
