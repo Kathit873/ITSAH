@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="itsah — Architecture, interiors, and bespoke retail spaces led by Hasti Parikh."
+    />
+    <meta name="theme-color" content="#13160b" />
+    <title>ITSAH — Spaces to Live, Beautifully.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- Architectural Preloader (Rolling Digits + Framing Corners) -->
+    <div class="curtain" id="curtain" aria-hidden="true">
+      <div class="curtain-grain"></div>
+      <div class="curtain-top">
+        <span class="curtain-mask"><span>ITSAH · ARCHITECTURE &amp; OBJECTS</span></span>
+        <span class="curtain-mask"><span>23°01′N 72°34′E</span></span>
+      </div>
+      <div class="curtain-rule"><span class="curtain-bar" id="curtain-bar"></span></div>
+
+      <figure class="curtain-art">
+        <i class="curtain-corner curtain-corner--tl"></i>
+        <i class="curtain-corner curtain-corner--tr"></i>
+        <i class="curtain-corner curtain-corner--bl"></i>
+        <i class="curtain-corner curtain-corner--br"></i>
+        <svg class="curtain-ring" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="30" />
+        </svg>
+        <span class="curtain-mark">ITSAH</span>
+        <figcaption class="curtain-mask"><span>SPACES TO LIVE, BEAUTIFULLY</span></figcaption>
+      </figure>
+
+      <div class="curtain-count">
+        <div class="curtain-digits" aria-hidden="true">
+          <span class="curtain-col"><span class="curtain-strip" id="digit-1"><span>0</span><span>1</span></span></span>
+          <span class="curtain-col"><span class="curtain-strip" id="digit-2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span>
+          <span class="curtain-col"><span class="curtain-strip" id="digit-3"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span>
+        </div>
+        <span class="curtain-pct">%</span>
+      </div>
+      <p class="curtain-note">Curated by <em>Hasti Parikh</em></p>
+    </div>
+
+    <!-- Custom Crosshair Cursor -->
+    <div class="custom-cursor" aria-hidden="true">
+      <span class="cursor-ring"></span>
+      <span class="cursor-crosshair"></span>
+      <span class="cursor-label">VIEW</span>
+    </div>
+
+    <!-- Floating Cursor-Tracking Plate for Index List View -->
+    <div class="hover-plate" id="hover-plate" aria-hidden="true">
+      <img id="hover-plate-img" src="assets/hasti-residence.jpg" alt="" />
+    </div>
+
+    <!-- Casa Momo Signature Header -->
+    <header class="site-header" id="site-header">
+      <a class="wordmark" href="#home" aria-label="ITSAH home">ITSAH</a>
+
+      <div class="header-controls">
+        <nav class="nav-pill" aria-label="Primary navigation">
+          <a href="#work" data-spin-link>Spaces</a>
+          <a href="#studio" data-spin-link>Approach</a>
+          <a href="#materials" data-spin-link>Materials</a>
+          <a href="#contact" data-spin-link>Contact</a>
+        </nav>
+
+        <button
+          type="button"
+          class="atmosphere-toggle"
+          id="atmosphere-toggle"
+          aria-pressed="false"
+          title="Switch between Dusk Studio and Morning Light"
+        >
+          <span class="atmo-dot" aria-hidden="true"></span>
+          <span id="atmo-label">Dusk</span>
+        </button>
+
+        <a class="header-cta" href="#contact" id="header-book-cta" data-spin-link>
+          Book Consult <span aria-hidden="true">↗</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+          <span class="menu-label">Menu</span>
+          <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile / Full-Screen Editorial Drawer -->
+    <nav class="site-menu" id="site-menu" aria-label="Mobile navigation" aria-hidden="true" inert>
+      <div class="site-menu-inner">
+        <div class="site-menu-links">
+          <a href="#work" data-preview="assets/hasti-residence.jpg">Selected spaces <span>01</span></a>
+          <a href="#studio" data-preview="assets/hasti-retail-aisle.jpg">The studio <span>02</span></a>
+          <a href="#materials" data-preview="assets/hasti-residence.jpg">Blueprint &amp; material <span>03</span></a>
+          <a href="#services" data-preview="assets/hasti-retail-counter.jpg">Disciplines <span>04</span></a>
+          <a href="#contact" data-preview="assets/hasti-retail-aisle.jpg">Book a consult <span>05</span></a>
+        </div>
+        <aside class="site-menu-preview" aria-hidden="true">
+          <div class="menu-preview-frame">
+            <img id="menu-preview-img" src="assets/hasti-residence.jpg" alt="" />
+          </div>
+          <div class="menu-preview-meta">
+            <span>ITSAH MONOGRAPH</span>
+            <span>HASTI PARIKH</span>
+          </div>
+        </aside>
+      </div>
+      <div class="site-menu-footer">
+        <p>Thoughtful spaces, shaped around slow rituals.</p>
+        <a href="https://wa.me/918160114285" target="_blank" rel="noopener noreferrer">WhatsApp +91 8160114285 ↗</a>
+      </div>
+    </nav>
+
+    <main id="home">
+      <!-- CASA MOMO INSPIRED GSAP PINNED 3D HERO WITH REAL-PROJECT ARCHITECTURAL LENSES -->
+      <section class="hero-pin" id="hero" aria-labelledby="hero-title">
+        <div class="hero-viewport" id="hero-viewport">
+          <div class="hero-guides" aria-hidden="true">
+            <i class="hero-guide hero-guide--v1"></i>
+            <i class="hero-guide hero-guide--v2"></i>
+            <i class="hero-guide hero-guide--h1"></i>
+            <i class="hero-guide hero-guide--h2"></i>
+          </div>
+          <div class="hero-motes" id="hero-motes" aria-hidden="true"></div>
+
+          <!-- Delicate arched architectural window lines behind headline -->
+          <svg class="hero-arch-sketch" id="hero-arch-sketch" viewBox="0 0 420 520" aria-hidden="true">
+            <path d="M40 500V210C40 108 116 32 210 32C304 32 380 108 380 210V500" />
+            <path d="M72 500V214C72 128 134 64 210 64C286 64 348 128 348 214V500" />
+            <line x1="210" y1="64" x2="210" y2="500" />
+            <line x1="72" y1="220" x2="348" y2="220" />
+            <line x1="72" y1="356" x2="348" y2="356" />
+            <line x1="18" y1="500" x2="402" y2="500" />
+          </svg>
+
+          <!-- Expanding Louvered Arch Portal revealing Hasti's built work -->
+          <div class="hero-portal-reveal" id="hero-portal-reveal">
+            <img
+              id="portal-img"
+              src="assets/hasti-residence.jpg"
+              alt="Completed private bedroom suite by Hasti Parikh featuring fluted cove-lit wall and oak headboard"
+            />
+            <video
+              id="portal-video"
+              src="assets/hasti-retail.mp4"
+              poster="assets/hasti-retail-aisle.jpg"
+              muted
+              loop
+              playsinline
+              autoplay
+              hidden
+            ></video>
+
+            <!-- Translucent vertical architectural louvers that part on scroll -->
+            <div class="portal-flutes" id="portal-flutes" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="arch-portal-scrim" aria-hidden="true"></div>
+            <div class="arch-portal-overlay" id="portal-overlay">
+              <div class="portal-meta-left">
+                <span class="mono-label" id="portal-kicker">BUILT STUDY 01 · PRIVATE SUITE</span>
+                <h2 id="portal-caption">Fluted plaster, warm oak, and cove-lit quiet.</h2>
+              </div>
+              <div class="portal-plate-switch" role="group" aria-label="Switch built project preview">
+                <button type="button" class="portal-btn is-active" data-portal="residence">Residence Suite</button>
+                <button type="button" class="portal-btn" data-portal="aisle">Retail Aisle</button>
+                <button type="button" class="portal-btn" data-portal="counter">Carved Counter</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layered 3D Artifact & Headline Stage -->
+          <div class="hero-stage-center" id="hero-stage-center">
+            <p class="hero-eyebrow" id="hero-eyebrow">HASTI PARIKH · ARCHITECTURE, INTERIORS &amp; RETAIL</p>
+
+            <!-- Armchair enters mid-scroll from top-left behind left words -->
+            <button
+              type="button"
+              class="hero-artifact artifact-chair"
+              id="artifact-chair"
+              data-pin-material="Warm Oak & Oatmeal Bouclé Chair"
+              aria-label="Inspect sculptural oak and oatmeal linen armchair"
+            >
+              <img src="assets/artifact-chair.png" alt="Mid-century solid oak armchair upholstered in warm oatmeal linen" />
+              <span class="artifact-tooltip">04 · Solid Oak &amp; Linen Armchair — Click to pin</span>
+            </button>
+
+            <!-- Single-line Casa Momo Headline split into layered spans -->
+            <h1 id="hero-title" class="hero-headline" aria-label="Spaces Built. Beautifully.">
+              <span class="hero-word-left" id="hero-word-left">Spaces Built.</span>
+              <span class="hero-word-right-wrap" id="hero-word-right-wrap">
+                <span class="hero-word-right" id="hero-word-right">
+                  Beau<span class="hero-refract">tiful</span>ly.
+                </span>
+              </span>
+            </h1>
+
+            <button
+              type="button"
+              class="hero-artifact artifact-cushion"
+              id="artifact-cushion"
+              data-pin-material="Roman Travertine & Belgian Flax"
+              aria-label="Inspect Roman Travertine and Belgian Flax artifact"
+            >
+              <img src="assets/artifact-cushion.png" alt="Belgian linen cushion leaning against honed Roman travertine stone" />
+              <span class="artifact-tooltip">01 · Travertine &amp; Belgian Flax — Click to pin</span>
+            </button>
+
+            <button
+              type="button"
+              class="hero-artifact artifact-vase"
+              id="artifact-vase"
+              data-pin-material="Hand-Thrown Clay & Botanicals"
+              aria-label="Inspect terracotta stoneware vessel and white lilies"
+            >
+              <img src="assets/artifact-vase.png" alt="Hand-thrown terracotta stoneware vase with white lilies" />
+              <span class="artifact-tooltip">02 · Matte Terracotta Vessel — Click to pin</span>
+            </button>
+
+            <button
+              type="button"
+              class="hero-artifact artifact-lamp"
+              id="artifact-lamp"
+              data-pin-material="Turned Walnut & Pleated Raffia"
+              aria-label="Inspect hand-turned walnut and pleated raffia table lamp"
+            >
+              <span class="lamp-halo" aria-hidden="true"></span>
+              <img src="assets/artifact-lamp.png" alt="Sculptural turned walnut table lamp with glowing pleated raffia shade" />
+              <span class="artifact-tooltip">03 · Turned Walnut &amp; Raffia — Click to pin</span>
+            </button>
+          </div>
+
+          <div class="hero-bottom-bar" id="hero-bottom-bar">
+            <span class="mono-label">23°01′N 72°34′E · BUILT WORKS BY HASTI PARIKH</span>
+            <a class="hero-scroll-cue" href="#studio">
+              <span>Scroll to part the flutes</span>
+              <i aria-hidden="true">↓</i>
+            </a>
+            <span class="mono-label" id="hero-pinned-count">00 PINNED TO MOODBOARD</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 — WARM PARCHMENT STUDIO & INTERACTIVE ELEVATION PEEL -->
+      <section class="intro section-pad" id="studio">
+        <div class="section-kicker">
+          <span>01 — The Approach</span>
+          <span>From Elevation Line to Lived Reality</span>
+        </div>
+
+        <div class="intro-grid">
+          <h2>Good spaces<br />make <em>space</em><br />for you.</h2>
+          <div class="intro-copy">
+            <p class="intro-lead">
+              itsah is an architecture, interiors, and bespoke retail practice led by Hasti Parikh.
+            </p>
+            <p>
+              Whether shaping a quiet private bedroom with cove-lit fluted walls or choreographing a
+              heritage retail store in sage arches and sculpted relief, every project begins with
+              calm geometry and honest materials.
+            </p>
+            <div class="intro-metrics">
+              <div>
+                <strong>02</strong>
+                <span>Featured built works</span>
+              </div>
+              <div>
+                <strong>03</strong>
+                <span>Intertwined disciplines</span>
+              </div>
+              <div>
+                <strong>1:1</strong>
+                <span>Detail-to-site craft</span>
+              </div>
+            </div>
+            <a class="text-link" href="#contact">Meet the studio <span>↗</span></a>
+          </div>
+        </div>
+
+        <!-- Interactive Elevation Blueprint Peel + Solar Angle Study -->
+        <div class="material-study" id="materials">
+          <div class="material-study-header">
+            <div>
+              <span class="mono-label">INTERACTIVE BLUEPRINT PEEL &amp; SOLAR STUDY</span>
+              <h3>Glide across the elevation to reveal the built suite.</h3>
+            </div>
+            <div class="daylight-toggle" role="group" aria-label="Adjust blueprint reveal and solar angle">
+              <button type="button" class="peel-preset-btn" data-peel="100">Drawing</button>
+              <button type="button" class="peel-preset-btn is-active" data-peel="48">Split</button>
+              <button type="button" class="peel-preset-btn" data-peel="0">Built</button>
+              <span class="toggle-sep" aria-hidden="true">·</span>
+              <button type="button" class="daylight-btn is-active" data-light="morning">Morning</button>
+              <button type="button" class="daylight-btn" data-light="golden">Warm Cove</button>
+            </div>
+          </div>
+
+          <div class="material-grid">
+            <div class="material-photo-frame peel-stage" data-light="morning" id="material-photo-frame" style="--peel: 48%;">
+              <!-- Underlying Real Built Residence Photo -->
+              <img
+                src="assets/hasti-residence.jpg"
+                alt="Completed bedroom interior by Hasti Parikh with fluted wall, oak headboard, brass sconces, and sheer curtain"
+                loading="lazy"
+              />
+              <div class="light-wash" aria-hidden="true"></div>
+
+              <!-- Overlying Matching Architectural Elevation Drawing SVG -->
+              <div class="blueprint-peel" id="blueprint-peel" aria-hidden="true">
+                <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <pattern id="flute-hatch" width="8" height="800" patternUnits="userSpaceOnUse">
+                      <line x1="0" y1="0" x2="0" y2="800" stroke="#171712" stroke-width="0.6" opacity="0.22" />
+                    </pattern>
+                  </defs>
+                  <rect width="600" height="800" fill="#ede5d2" />
+                  <!-- Ceiling cove plane & pin spots -->
+                  <polygon points="0,0 600,0 600,220 0,185" fill="#e5dcc6" stroke="#171712" stroke-width="1" />
+                  <circle cx="215" cy="112" r="3" fill="#171712" />
+                  <circle cx="385" cy="52" r="3" fill="#171712" />
+                  <!-- Fluted back wall -->
+                  <rect x="0" y="195" width="465" height="390" fill="url(#flute-hatch)" stroke="#171712" stroke-width="1" />
+                  <!-- Sheer curtain right bay -->
+                  <rect x="465" y="185" width="135" height="445" fill="#f3ede0" stroke="#171712" stroke-width="1" />
+                  <path d="M485 185V630M508 185V630M532 185V630M556 185V630M580 185V630" stroke="#171712" stroke-width="0.7" opacity="0.4" />
+                  <!-- Oak headboard elevation -->
+                  <rect x="70" y="385" width="355" height="225" fill="#dfd5be" stroke="#171712" stroke-width="1.4" />
+                  <rect x="85" y="405" width="325" height="54" fill="none" stroke="#171712" stroke-width="1" />
+                  <!-- Twin brass sconces & floating nightstand -->
+                  <circle cx="142" cy="490" r="11" fill="#e2bd6a" opacity="0.45" stroke="#171712" stroke-width="1.1" />
+                  <circle cx="382" cy="488" r="10" fill="#e2bd6a" opacity="0.45" stroke="#171712" stroke-width="1.1" />
+                  <rect x="98" y="535" width="84" height="72" fill="#ede5d2" stroke="#171712" stroke-width="1.3" />
+                  <line x1="98" y1="572" x2="182" y2="572" stroke="#171712" stroke-width="1" />
+                  <!-- Bed volume -->
+                  <polygon points="188,525 462,510 568,615 295,648" fill="#f5f0e4" stroke="#171712" stroke-width="1.3" />
+                  <line x1="188" y1="525" x2="188" y2="610" stroke="#171712" stroke-width="1.1" />
+                  <!-- Dimension datum lines -->
+                  <line x1="36" y1="195" x2="36" y2="610" stroke="#b07358" stroke-width="1" stroke-dasharray="4 4" />
+                  <text x="44" y="232" font-family="Space Mono, monospace" font-size="10" fill="#171712">EL. +3200 COVE</text>
+                  <text x="85" y="375" font-family="Space Mono, monospace" font-size="10" fill="#171712">OAK HEADBOARD · SCALE 1:25</text>
+                </svg>
+              </div>
+
+              <!-- Vertical Brass Datum Divider -->
+              <div class="peel-divider" id="peel-divider" aria-hidden="true">
+                <span class="peel-handle">↔</span>
+              </div>
+
+              <span class="material-photo-caption" id="light-caption">
+                FIG. 00 · Drag or glide cursor to peel Elevation Drawing into Built Suite
+              </span>
+            </div>
+
+            <div class="material-swatches">
+              <div class="material-card is-active" data-material="Fluted Cream Wall & Sheer Linen">
+                <span class="swatch swatch-fluted" aria-hidden="true"></span>
+                <div class="material-card-body">
+                  <div class="material-card-top">
+                    <span class="mono-label">01 / ELEVATION</span>
+                    <button type="button" class="pin-btn" data-pin-material="Fluted Cream Wall & Sheer Linen">+ Pin</button>
+                  </div>
+                  <h4>Fluted Cream Wall &amp; Cove Light</h4>
+                  <p>Full-height vertical ribbing washed in concealed perimeter LED light, softening ceiling geometry into quiet shadow.</p>
+                </div>
+              </div>
+
+              <div class="material-card" data-material="Bookmatched Oak & Brass Sconce">
+                <span class="swatch swatch-oak" aria-hidden="true"></span>
+                <div class="material-card-body">
+                  <div class="material-card-top">
+                    <span class="mono-label">02 / JOINERY</span>
+                    <button type="button" class="pin-btn" data-pin-material="Bookmatched Oak & Brass Sconce">+ Pin</button>
+                  </div>
+                  <h4>Natural Oak &amp; Ribbed-Glass Sconce</h4>
+                  <p>Continuous bookmatched oak headboard integrated with stone-topped nightstands and warm brass task sconces.</p>
+                </div>
+              </div>
+
+              <div class="material-card" data-material="Sage-Olive Arched Millwork">
+                <span class="swatch swatch-sage" aria-hidden="true"></span>
+                <div class="material-card-body">
+                  <div class="material-card-top">
+                    <span class="mono-label">03 / RETAIL MILLWORK</span>
+                    <button type="button" class="pin-btn" data-pin-material="Sage-Olive Arched Millwork">+ Pin</button>
+                  </div>
+                  <h4>Sage-Olive Arched Shelving</h4>
+                  <p>Muted olive-sage lacquered display bays with arched headers and warm recessed shelf lighting from the 1976 spice atelier.</p>
+                </div>
+              </div>
+
+              <div class="material-card" data-material="Embossed Counter Bas-Relief">
+                <span class="swatch swatch-plaster" aria-hidden="true"></span>
+                <div class="material-card-body">
+                  <div class="material-card-top">
+                    <span class="mono-label">04 / TACTILE DETAIL</span>
+                    <button type="button" class="pin-btn" data-pin-material="Embossed Counter Bas-Relief">+ Pin</button>
+                  </div>
+                  <h4>Embossed Relief &amp; Mirror Slate</h4>
+                  <p>Custom CNC-carved culinary motif counter fronts paired with matte stone tile and gloss slate-grey bedroom floors.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 — DISCIPLINES & REAL DETAIL PLATES -->
+      <section class="services section-pad" id="services">
+        <div class="section-kicker">
+          <span>02 — What We Do</span>
+          <span>From Spatial Massing to Custom Millwork</span>
+        </div>
+
+        <div class="services-heading">
+          <h2>Thoughtful<br /><em>by design.</em></h2>
+          <p>Three intertwined disciplines operating as one quiet studio.</p>
+        </div>
+
+        <article class="service-feature" id="service-feature">
+          <div class="service-feature-copy">
+            <div class="discipline-tabs" role="tablist" aria-label="Studio disciplines">
+              <button type="button" class="discipline-tab is-active" data-discipline="architecture" role="tab" aria-selected="true">01 Interiors</button>
+              <button type="button" class="discipline-tab" data-discipline="interiors" role="tab" aria-selected="false">02 Retail Spaces</button>
+              <button type="button" class="discipline-tab" data-discipline="objects" role="tab" aria-selected="false">03 Custom Detail</button>
+            </div>
+
+            <span class="feature-index" id="discipline-index">01</span>
+            <p class="feature-eyebrow" id="discipline-eyebrow">Private Suite Study</p>
+            <h3 id="discipline-title">Residential Interiors</h3>
+            <p class="feature-description" id="discipline-desc">
+              Warm oak joinery, fluted acoustic surfaces, and layered cove lighting composed to hold calm across day and night.
+            </p>
+            <p class="feature-caption" id="discipline-tags">RESIDENCES · LIGHTING · CUSTOM MILLWORK</p>
+            <a class="text-link" href="#contact" id="discipline-cta" data-prefill="Interiors">
+              Start with a conversation <span>↗</span>
+            </a>
+          </div>
+
+          <div class="service-illustration" data-active-discipline="architecture" id="service-illustration">
+            <svg class="house-drawing" viewBox="0 0 720 560" role="img" aria-labelledby="house-title house-desc">
+              <title id="house-title">Isometric architectural suite study</title>
+              <desc id="house-desc">An isometric line drawing of a bespoke residential interior volume and millwork datum.</desc>
+              <path class="house-ground" d="M56 438 391 254 676 418 340 541Z" />
+              <path class="house-side" d="M271 279 483 161 623 242 623 397 391 528 391 358Z" />
+              <path class="house-front" d="M271 279 391 346 391 528 271 458Z" />
+              <path class="house-roof" d="M240 273 405 112 649 244 484 171 391 355Z" />
+              <path class="house-roof-side" d="M391 355 484 171 649 244 623 262 483 198 411 359Z" />
+              <path class="house-extension" d="M177 369 271 314 391 382 391 467 271 399 177 451Z" />
+              <path class="house-extension-roof" d="M155 362 271 293 412 372 391 386 271 320 178 376Z" />
+              <path class="house-window" d="M300 350 353 380 353 433 300 403Z" />
+              <path class="house-window" d="M415 260 454 238 454 294 415 316Z" />
+              <path class="house-window" d="M501 210 541 232 541 287 501 265Z" />
+              <path class="house-door" d="M309 427 352 451 352 498 309 474Z" />
+              <path class="house-dash" d="M319 226 319 177 399 100M319 177 464 211M464 211 513 169" />
+              <path class="house-measure" d="M120 467v27m0-14 40-23m-40 23 43 24m318-1 67-39m-67 39v-28" />
+            </svg>
+
+            <div class="feature-photo">
+              <img
+                id="discipline-photo"
+                src="assets/hasti-residence.jpg"
+                alt="Completed private bedroom interior with fluted wall, oak headboard, and warm brass sconces"
+                loading="lazy"
+              />
+              <span id="discipline-photo-caption">Bookmatched oak &amp; cove-lit fluting.</span>
+            </div>
+            <span class="drawing-note" id="discipline-fig">FIG. 01 · OAK &amp; COVE SUITE</span>
+          </div>
+        </article>
+
+        <div class="service-list" role="list">
+          <div class="service-item is-open" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="true" aria-controls="svc-panel-1">
+              <span class="service-number">01</span>
+              <span class="service-title">Architectural Design &amp; Site Planning</span>
+              <span class="service-plus" aria-hidden="true"></span>
+            </button>
+            <div class="service-panel" id="svc-panel-1">
+              <div class="service-detail">
+                <p>
+                  Site and climate analysis, sun-path and cross-ventilation studies, conceptual massing,
+                  zoning, structural coordination, facade articulation, municipal submission sets, and
+                  photorealistic 3D architectural visualization for new builds, extensions, and adaptive reuse.
+                </p>
+                <a class="text-link" href="#contact">Discuss architecture <span>↗</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-item" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="false" aria-controls="svc-panel-2">
+              <span class="service-number">02</span>
+              <span class="service-title">Interior Architecture &amp; Spatial Layout</span>
+              <span class="service-plus" aria-hidden="true"></span>
+            </button>
+            <div class="service-panel" id="svc-panel-2">
+              <div class="service-detail">
+                <p>
+                  End-to-end residential, retail, and hospitality interiors: circulation and furniture
+                  layouts, false ceiling and acoustic choreography, fluted wall paneling, kitchen and
+                  bath detailing, circulation flow, and ergonomic space planning.
+                </p>
+                <a class="text-link" href="#contact">Discuss interiors <span>↗</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-item" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="false" aria-controls="svc-panel-3">
+              <span class="service-number">03</span>
+              <span class="service-title">Lighting, Electrical &amp; MEP Coordination</span>
+              <span class="service-plus" aria-hidden="true"></span>
+            </button>
+            <div class="service-panel" id="svc-panel-3">
+              <div class="service-detail">
+                <p>
+                  Layered lighting design (concealed cove grazing, recessed pin-spots, warm brass sconces,
+                  and linear tracks), reflected ceiling plans, switchboard and socket mapping, plumbing,
+                  HVAC duct routing, and smart-home automation coordination.
+                </p>
+                <a class="text-link" href="#contact">Discuss lighting &amp; MEP <span>↗</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-item" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="false" aria-controls="svc-panel-4">
+              <span class="service-number">04</span>
+              <span class="service-title">Custom Millwork, Furniture &amp; Bespoke Objects</span>
+              <span class="service-plus" aria-hidden="true"></span>
+            </button>
+            <div class="service-panel" id="svc-panel-4">
+              <div class="service-detail">
+                <p>
+                  Tailored built-in joinery and standalone pieces: bookmatched oak headboards, floating
+                  stone-topped nightstands, wardrobes, arched retail display bays, CNC-carved relief
+                  counters, dining tables, and curated soft furnishings.
+                </p>
+                <a class="text-link" href="#contact">Discuss custom joinery <span>↗</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-item" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="false" aria-controls="svc-panel-5">
+              <span class="service-number">05</span>
+              <span class="service-title">Material Curation, BOQs &amp; Working Drawings</span>
+              <span class="service-plus" aria-hidden="true"></span>
+            </button>
+            <div class="service-panel" id="svc-panel-5">
+              <div class="service-detail">
+                <p>
+                  Physical sample boards of natural stone, veneers, limewash, tiles, upholstery, and
+                  hardware; comprehensive Good for Construction (GFC) working drawings, detailed Bills of
+                  Quantities (BOQs), budget estimation, and contractor tender evaluation.
+                </p>
+                <a class="text-link" href="#contact">Discuss documentation <span>↗</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-item" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="false" aria-controls="svc-panel-6">
+              <span class="service-number">06</span>
+              <span class="service-title">Turnkey Execution, Site Supervision &amp; Styling</span>
+              <span class="service-plus" aria-hidden="true"></span>
+            </button>
+            <div class="service-panel" id="svc-panel-6">
+              <div class="service-detail">
+                <p>
+                  Full project management from civil work to final handover: vendor coordination,
+                  millwork shop-drawing checks, scheduled site inspections, quality assurance, artwork
+                  and ceramic curation, indoor botanicals, and final spatial styling.
+                </p>
+                <a class="text-link" href="#contact">Start a turnkey project <span>↗</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 — BUILT PORTFOLIO (FLUTED GLASS VEIL + AMBIENT VIDEO PLATE) -->
+      <section class="work" id="work">
+        <div class="work-heading section-pad">
+          <div class="section-kicker">
+            <span>03 — Built Works</span>
+            <span>Real Projects by Hasti Parikh</span>
+          </div>
+          <div class="work-title-row">
+            <h2>Made for<br /><em>the living.</em></h2>
+            <div class="work-view-controls">
+              <p>Built spaces &amp; custom millwork in crisp native photography and walkthrough film.</p>
+              <div class="view-mode-switch" role="group" aria-label="Switch portfolio layout">
+                <button type="button" class="view-btn is-active" data-view="plates">Plates</button>
+                <button type="button" class="view-btn" data-view="index">Index List</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-finder section-pad">
+          <label class="finder-input-wrap" for="project-search">
+            <span class="finder-icon" aria-hidden="true">⌕</span>
+            <input id="project-search" type="search" placeholder="Search by space, oak, sage, fluted, or relief..." autocomplete="off" />
+            <span class="finder-hint">Archive</span>
+          </label>
+          <div class="project-filters" role="group" aria-label="Filter built works">
+            <button type="button" class="filter-chip is-selected" data-filter="all" aria-pressed="true">All works</button>
+            <button type="button" class="filter-chip" data-filter="residence" aria-pressed="false">Residence</button>
+            <button type="button" class="filter-chip" data-filter="retail" aria-pressed="false">Retail</button>
+            <button type="button" class="filter-chip" data-filter="detail" aria-pressed="false">Details</button>
+          </div>
+          <p class="finder-status" aria-live="polite"></p>
+        </div>
+
+        <!-- Plates Grid View -->
+        <div class="project-grid" id="project-grid">
+          <article class="project project-large" data-id="oak-suite" data-category="residence" data-search="private suite oak fluted cove bedroom brass sconce sheer linen slate floor">
+            <button type="button" class="project-image is-arched" data-open-project="oak-suite" aria-label="Open dossier for Private Suite — Oak & Fluted Cove">
+              <img src="assets/hasti-residence.jpg" alt="Completed bedroom interior with fluted wall paneling, cove light, oak headboard, and sheer curtains" loading="lazy" />
+              <span class="card-glare" aria-hidden="true"></span>
+              <span class="project-tag">01 · BUILT RESIDENCE</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="project-meta">
+              <h3>Private Suite — Oak &amp; Fluted Cove</h3>
+              <span>Residence · Built Work</span>
+            </div>
+          </article>
+
+          <article class="project project-small" data-id="spice-aisle" data-category="retail" data-search="heritage spice atelier 1976 retail commercial sage arches aisle track light">
+            <button type="button" class="project-image is-arched" data-open-project="spice-aisle" aria-label="Open dossier for Heritage Spice Atelier — Central Aisle">
+              <img src="assets/hasti-retail-aisle.jpg" alt="Symmetrical perspective down the heritage spice retail store with sage arched shelving and linear track lighting" loading="lazy" />
+              <span class="card-glare" aria-hidden="true"></span>
+              <span class="project-tag">02 · BUILT RETAIL</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="project-meta">
+              <h3>Heritage Spice Atelier — Central Aisle</h3>
+              <span>Commercial Retail · Built Work</span>
+            </div>
+          </article>
+
+          <article class="project project-large" data-id="relief-counter" data-category="detail" data-search="bas relief counter carved cream 1976 oak retail custom joinery">
+            <button type="button" class="project-image is-landscape" data-open-project="relief-counter" aria-label="Open dossier for Carved Bas-Relief Counter — Since 1976">
+              <img src="assets/hasti-retail-counter.jpg" alt="Custom CNC-embossed culinary relief on curved cream counter facade" loading="lazy" />
+              <span class="card-glare" aria-hidden="true"></span>
+              <span class="project-tag">03 · CARVED RELIEF</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="project-meta">
+              <h3>Bas-Relief Counter — Since 1976</h3>
+              <span>Custom Joinery · Built Detail</span>
+            </div>
+          </article>
+
+          <article class="project project-small" data-id="spice-film" data-category="retail" data-search="walkthrough film retail spice atelier 1976 video sage arches">
+            <button type="button" class="project-image" data-open-project="spice-film" aria-label="Open dossier for Atelier Walkthrough Film">
+              <video
+                class="project-video"
+                src="assets/hasti-retail.mp4"
+                poster="assets/hasti-retail-aisle.jpg"
+                muted
+                loop
+                playsinline
+                autoplay
+              ></video>
+              <span class="card-glare" aria-hidden="true"></span>
+              <span class="project-tag">04 · WALKTHROUGH FILM</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="project-meta">
+              <h3>Atelier Walkthrough — Living Film</h3>
+              <span>Retail Motion · 4.9s Loop</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Casa Momo Style Hover-Plate Index List View -->
+        <div class="project-index-list section-pad" id="project-index-list" hidden>
+          <button type="button" class="index-row" data-open-project="oak-suite" data-category="residence" data-img="assets/hasti-residence.jpg" data-search="private suite oak fluted cove bedroom">
+            <span class="mono-label">01</span>
+            <strong>Private Suite — Oak &amp; Fluted Cove</strong>
+            <span>Residential Interior</span>
+            <span>Built Work</span>
+            <span class="index-arrow">View dossier ↗</span>
+          </button>
+          <button type="button" class="index-row" data-open-project="spice-aisle" data-category="retail" data-img="assets/hasti-retail-aisle.jpg" data-search="heritage spice atelier 1976 retail sage arches">
+            <span class="mono-label">02</span>
+            <strong>Heritage Spice Atelier — Central Aisle</strong>
+            <span>Commercial Retail</span>
+            <span>Built Work</span>
+            <span class="index-arrow">View dossier ↗</span>
+          </button>
+          <button type="button" class="index-row" data-open-project="relief-counter" data-category="detail" data-img="assets/hasti-retail-counter.jpg" data-search="bas relief counter carved 1976 oak">
+            <span class="mono-label">03</span>
+            <strong>Bas-Relief Counter — Since 1976</strong>
+            <span>Custom Joinery</span>
+            <span>Built Detail</span>
+            <span class="index-arrow">View dossier ↗</span>
+          </button>
+          <button type="button" class="index-row" data-open-project="spice-film" data-category="retail" data-img="assets/hasti-retail-aisle.jpg" data-search="walkthrough film retail spice atelier">
+            <span class="mono-label">04</span>
+            <strong>Atelier Walkthrough — Living Film</strong>
+            <span>Retail Motion</span>
+            <span>Walkthrough</span>
+            <span class="index-arrow">View dossier ↗</span>
+          </button>
+        </div>
+
+        <div class="work-footer section-pad">
+          <span>Hover to inspect 3D tilt; click any plate to open its dossier &amp; spatial plan.</span>
+          <a class="text-link" href="#contact">Have a space or brief in mind? <span>↗</span></a>
+        </div>
+      </section>
+
+      <!-- 04 — SCROLL-GLIDING MANIFESTO + ARCHITECTURAL MATTER FLUID -->
+      <section class="manifesto section-pad" id="manifesto">
+        <div class="arch-flood-host" id="arch-flood-host">
+          <canvas
+            id="arch-flood-canvas"
+            role="img"
+            aria-label="Interactive architectural fragments pouring and settling like fluid"
+          ></canvas>
+        </div>
+
+        <div class="manifesto-content">
+          <div class="section-kicker">
+            <span>04 — What We Believe</span>
+            <span>Move or hold cursor to part architectural fragments</span>
+          </div>
+          <div class="manifesto-lines">
+            <p class="manifesto-line manifesto-left" id="manifesto-left">Not louder.</p>
+            <p class="manifesto-line manifesto-right" id="manifesto-right">Just <em>more you.</em></p>
+          </div>
+          <div class="manifesto-bottom">
+            <span>Made with care, from first line to lived-in quiet.</span>
+            <button type="button" class="flood-mode-btn" id="flood-mode-btn" aria-pressed="false">
+              Mode: <span id="flood-mode-label">Paper Specimens</span>
+            </button>
+            <span class="manifesto-mark" aria-hidden="true">i.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 — DIRECT WHATSAPP & STUDIO CONTACT -->
+      <section class="contact section-pad" id="contact">
+        <div class="section-kicker">
+          <span>05 — Start a Conversation</span>
+          <span>Accepting 2027 commissions</span>
+        </div>
+
+        <h2>Let’s make<br /><em>room for it.</em></h2>
+
+        <div class="contact-layout">
+          <div class="contact-direct">
+            <p>
+              Tell us what you’re imagining—whether a serene residential suite, a tactile retail
+              space, or a custom millwork detail.
+            </p>
+            <div class="contact-actions">
+              <a
+                class="whatsapp-btn"
+                id="whatsapp-btn"
+                href="https://wa.me/918160114285?text=Hello%20Hasti%2C%20I%20would%20like%20to%20discuss%20a%20project%20with%20itsah."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.04 2a9.94 9.94 0 0 0-8.6 14.92L2 22l5.23-1.37A9.94 9.94 0 1 0 12.04 2Zm0 18.18a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.81.83-3.02-.2-.31a8.21 8.21 0 1 1 6.95 3.84Zm4.5-6.15c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.51.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z" />
+                </svg>
+                <span>Contact on WhatsApp</span>
+                <strong>+91 8160114285</strong>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="brief-pinned-wrap" id="brief-pinned-wrap" hidden>
+              <span class="brief-label">Pinned Moodboard Notes (included in WhatsApp message)</span>
+              <div class="brief-pinned-pills" id="brief-pinned-pills"></div>
+            </div>
+            <dl class="studio-facts">
+              <div>
+                <dt>Principal</dt>
+                <dd>Hasti Parikh</dd>
+              </div>
+              <div>
+                <dt>WhatsApp</dt>
+                <dd>+91 8160114285</dd>
+              </div>
+              <div>
+                <dt>Studio Hours</dt>
+                <dd>Mon – Fri · 09:30 – 18:30 IST</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-mark" href="#home">ITSAH</a>
+      <span>© <span id="year"></span> itsah / Hasti Parikh — Architecture · Interiors · Retail</span>
+      <a href="#home" data-spin-link>Back to top ↑</a>
+    </footer>
+
+    <!-- Project Dossier Modal (supports both real photos & looping real walkthrough video) -->
+    <div class="dossier-backdrop" id="dossier-modal" role="dialog" aria-modal="true" aria-labelledby="dossier-title" hidden>
+      <div class="dossier-dialog">
+        <header class="dossier-topbar">
+          <span class="mono-label" id="dossier-kicker">PROJECT 01 / RESIDENCE</span>
+          <div class="dossier-nav">
+            <button type="button" class="dossier-nav-btn" id="dossier-prev" aria-label="Previous project">← Prev</button>
+            <button type="button" class="dossier-nav-btn" id="dossier-next" aria-label="Next project">Next →</button>
+            <button type="button" class="dossier-close" id="dossier-close" aria-label="Close project dossier">Close ✕</button>
+          </div>
+        </header>
+
+        <div class="dossier-content">
+          <div class="dossier-visuals">
+            <div class="dossier-photo-wrap">
+              <img id="dossier-img" src="" alt="" />
+              <video id="dossier-video" src="" muted loop playsinline autoplay hidden></video>
+            </div>
+            <div class="dossier-plan-card">
+              <span class="mono-label" id="dossier-plan-label">SPATIAL DIAGRAM · SCALE 1:100</span>
+              <svg id="dossier-plan-svg" viewBox="0 0 360 150" aria-hidden="true"></svg>
+            </div>
+          </div>
+
+          <div class="dossier-details">
+            <h2 id="dossier-title">Project Title</h2>
+            <p class="dossier-lead" id="dossier-lead"></p>
+            <p class="dossier-body" id="dossier-body"></p>
+
+            <dl class="dossier-specs" id="dossier-specs"></dl>
+
+            <div class="dossier-materials">
+              <span class="mono-label">PALETTE</span>
+              <div class="dossier-material-pills" id="dossier-materials"></div>
+            </div>
+
+            <div class="dossier-footer-cta">
+              <button type="button" class="text-link dossier-inquire-btn" id="dossier-inquire">
+                Add to consult brief <span>↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
